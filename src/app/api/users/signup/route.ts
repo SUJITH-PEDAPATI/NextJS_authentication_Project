@@ -3,6 +3,7 @@ import User from "@/models/userModel"
 import { NextRequest, NextResponse } from "next/server"
 import bcryptjs from "bcryptjs"
 import bcrypt from "bcryptjs"
+import { sendEmail } from "@/helpers/mailer"
 
 export async function POST(request: NextRequest){
     try{
@@ -28,16 +29,22 @@ export async function POST(request: NextRequest){
             email,
             password: hashedPassword
         });
-
+         // send Verification Email
+        
         const saveUser = await newUser.save();
         console.log(saveUser);
+        
+        await sendEmail({
+            email,
+            emailType: "VERIFY",
+            userId: saveUser._id
+        });
         return NextResponse.json({
             message: "User Created Successfully!",
             success: true,
             saveUser
         })
 
-        
     }catch(error: any){
         return NextResponse.json(
             {error: error.message},
