@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff7f5;
+  --foreground: #2d1f24;
+  --sakura-blush: #f9cbd6;
+  --sakura-pink: #f28ba6;
+  --sakura-deep: #d95176;
+  --matcha: #477859;
+  --sun-glow: #fde4bc;
+  --spring-sky: #e7f3f6;
 }
 
 @theme inline {
@@ -11,15 +17,582 @@
   --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(
+    145deg,
+    #fdecef 0%,
+    #fffaf4 36%,
+    #ebf5f6 70%,
+    #fce7df 100%
+  );
+  background-size: 200% 200%;
+  animation: springSkyShift 22s ease-in-out infinite;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Reusable glassmorphism & sakura utility classes */
+.sakura-glass-card {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 245, 247, 0.42) 55%,
+    rgba(255, 252, 248, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 60px -18px rgba(196, 98, 126, 0.24),
+    0 8px 24px -10px rgba(90, 52, 64, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(242, 165, 184, 0.25);
+  animation: cardEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sakura-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(248, 182, 196, 0.55),
+    rgba(253, 228, 188, 0.45),
+    rgba(255, 255, 255, 0.8)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.sakura-input {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 158, 176, 0.48);
+  color: #2d1f24;
+  box-shadow:
+    inset 0 2px 6px rgba(196, 110, 134, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sakura-input::placeholder {
+  color: rgba(112, 74, 88, 0.55);
+}
+
+.sakura-input:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(226, 116, 146, 0.65);
+}
+
+.sakura-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #df5b7f;
+  box-shadow:
+    0 0 0 4px rgba(244, 148, 174, 0.28),
+    0 6px 18px -6px rgba(217, 81, 118, 0.25);
+  transform: translateY(-1px);
+}
+
+.sakura-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ec7796 0%, #db5277 100%);
+  color: #fffdfd;
+  box-shadow:
+    0 10px 24px -8px rgba(217, 81, 118, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sakura-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+}
+
+.sakura-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 30px -10px rgba(217, 81, 118, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, #f0829f 0%, #d4466c 100%);
+}
+
+.sakura-btn-primary:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.sakura-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.sakura-btn-primary:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.sakura-btn-matcha {
+  background: linear-gradient(135deg, #5a8f6e 0%, #3d6b4f 100%);
+  color: #f7fcf8;
+  box-shadow:
+    0 10px 22px -8px rgba(61, 107, 79, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sakura-btn-matcha:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px -10px rgba(61, 107, 79, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #659d7a 0%, #355f45 100%);
+}
+
+.sakura-btn-ghost {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 158, 176, 0.55);
+  color: #7d344a;
+  box-shadow: 0 4px 14px -6px rgba(196, 98, 126, 0.2);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sakura-btn-ghost:hover {
+  background: rgba(255, 240, 244, 0.85);
+  border-color: rgba(217, 81, 118, 0.65);
+  color: #5f2234;
+  transform: translateY(-1px);
+}
+
+.sakura-divider {
+  height: 1px;
+  width: 100%;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 148, 170, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+/* Infinite ambient sunlit orbs (zero purple) */
+.sakura-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(68px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.sakura-orb-1 {
+  top: -10%;
+  left: -6%;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgba(252, 194, 208, 0.72), transparent 70%);
+  animation: orbFloatA 16s ease-in-out infinite;
+}
+
+.sakura-orb-2 {
+  top: 12%;
+  right: -8%;
+  width: 32rem;
+  height: 32rem;
+  background: radial-gradient(circle, rgba(253, 224, 176, 0.65), transparent 70%);
+  animation: orbFloatB 20s ease-in-out infinite;
+}
+
+.sakura-orb-3 {
+  bottom: -14%;
+  left: 24%;
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle, rgba(210, 236, 238, 0.72), transparent 70%);
+  animation: orbFloatA 22s ease-in-out infinite reverse;
+}
+
+.sakura-orb-4 {
+  bottom: 4%;
+  right: 10%;
+  width: 24rem;
+  height: 24rem;
+  background: radial-gradient(circle, rgba(248, 172, 192, 0.52), transparent 70%);
+  animation: orbFloatB 18s ease-in-out infinite reverse;
+}
+
+/* Photorealistic Mount Fuji & Sakura background with subtle infinite breathing motion */
+.sakura-photo-bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  background-image: url("/sakura-fuji-bg.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: photoKenBurns 34s ease-in-out infinite alternate;
+}
+
+.sakura-photo-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 244, 241, 0.22) 0%,
+    rgba(255, 250, 246, 0.12) 45%,
+    rgba(253, 232, 236, 0.26) 100%
+  );
+  pointer-events: none;
+}
+
+.sakura-photo-sun {
+  position: absolute;
+  top: -6%;
+  left: -4%;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 238, 214, 0.42) 0%,
+    rgba(252, 206, 214, 0.18) 45%,
+    transparent 72%
+  );
+  filter: blur(42px);
+  animation: sunPulse 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Gently swaying blossom branches */
+.sakura-sun {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: 15rem;
+  height: 15rem;
+  margin-left: -7.5rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 245, 224, 0.95) 0%,
+    rgba(253, 214, 184, 0.72) 48%,
+    rgba(252, 198, 200, 0.2) 72%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  box-shadow: 0 0 90px 28px rgba(253, 212, 180, 0.45);
+  animation: sunPulse 10s ease-in-out infinite;
+}
+
+.sakura-mountains {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 54vh;
+  min-height: 300px;
+  max-height: 560px;
+  pointer-events: none;
+}
+
+.sakura-mist-layer {
+  transform-box: fill-box;
+  animation: mistDrift 28s ease-in-out infinite;
+}
+
+.sakura-mist-layer-slow {
+  transform-box: fill-box;
+  animation: mistDriftAlt 36s ease-in-out infinite;
+}
+
+.sakura-cloud-1 {
+  animation: cloudDrift 48s linear infinite;
+}
+
+.sakura-cloud-2 {
+  animation: cloudDrift 62s linear infinite reverse;
+}
+
+.sakura-branch-left {
+  position: absolute;
+  top: -8px;
+  left: -12px;
+  width: 380px;
+  max-width: 55vw;
+  transform-origin: top left;
+  animation: branchSway 9s ease-in-out infinite;
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 18px rgba(196, 98, 126, 0.14));
+}
+
+.sakura-branch-right {
+  position: absolute;
+  bottom: -10px;
+  right: -12px;
+  width: 340px;
+  max-width: 50vw;
+  transform-origin: bottom right;
+  animation: branchSwayAlt 11s ease-in-out infinite;
+  opacity: 0.88;
+  filter: drop-shadow(0 8px 18px rgba(196, 98, 126, 0.12));
+}
+
+/* Infinite drifting sakura petals */
+.sakura-petal {
+  position: absolute;
+  top: -12vh;
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    #fff7f9 0%,
+    #fccad6 45%,
+    #f18aa5 100%
+  );
+  border-radius: 80% 18% 72% 24% / 78% 22% 72% 24%;
+  box-shadow: 0 2px 10px rgba(235, 118, 149, 0.28);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFall linear infinite;
+}
+
+.sakura-petal::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 38%;
+  height: 38%;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(1px);
+}
+
+.petal-1  { left: 4%;  width: 14px; height: 11px; animation-duration: 13s; animation-delay: 0s;   }
+.petal-2  { left: 11%; width: 18px; height: 13px; animation-duration: 16s; animation-delay: -3s;  }
+.petal-3  { left: 19%; width: 11px; height: 9px;  animation-duration: 11s; animation-delay: -6s;  }
+.petal-4  { left: 26%; width: 16px; height: 12px; animation-duration: 15s; animation-delay: -2s;  }
+.petal-5  { left: 33%; width: 13px; height: 10px; animation-duration: 18s; animation-delay: -9s;  }
+.petal-6  { left: 41%; width: 19px; height: 14px; animation-duration: 14s; animation-delay: -5s;  }
+.petal-7  { left: 48%; width: 12px; height: 9px;  animation-duration: 12s; animation-delay: -11s; }
+.petal-8  { left: 55%; width: 17px; height: 13px; animation-duration: 17s; animation-delay: -4s;  }
+.petal-9  { left: 63%; width: 13px; height: 10px; animation-duration: 13.5s; animation-delay: -7s; }
+.petal-10 { left: 70%; width: 16px; height: 12px; animation-duration: 15.5s; animation-delay: -1s; }
+.petal-11 { left: 78%; width: 11px; height: 8px;  animation-duration: 12.5s; animation-delay: -8s; }
+.petal-12 { left: 85%; width: 18px; height: 13px; animation-duration: 16.5s; animation-delay: -10s;}
+.petal-13 { left: 92%; width: 14px; height: 11px; animation-duration: 14.5s; animation-delay: -3.5s;}
+.petal-14 { left: 15%; width: 10px; height: 8px;  animation-duration: 19s; animation-delay: -13s; }
+.petal-15 { left: 52%; width: 15px; height: 11px; animation-duration: 20s; animation-delay: -15s; }
+.petal-16 { left: 88%; width: 12px; height: 9px;  animation-duration: 17.5s; animation-delay: -6.5s;}
+
+/* Soft spinning emblem ring */
+.sakura-float {
+  animation: gentleFloat 5.5s ease-in-out infinite;
+}
+
+.sakura-spin-slow {
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes springSkyShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbFloatA {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(42px, 28px) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes orbFloatB {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-36px, -24px) scale(1.1);
+    opacity: 0.92;
+  }
+}
+
+@keyframes branchSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes branchSwayAlt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-2.2deg);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  30% {
+    transform: translate3d(42px, 26vh, 0) rotate(110deg) rotateY(65deg);
+  }
+  55% {
+    transform: translate3d(-24px, 56vh, 0) rotate(220deg) rotateY(150deg);
+  }
+  80% {
+    transform: translate3d(52px, 84vh, 0) rotate(330deg) rotateY(240deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(18px, 114vh, 0) rotate(420deg) rotateY(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translateX(-28px);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translateX(32px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes mistDriftAlt {
+  0%, 100% {
+    transform: translateX(24px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(-30px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-90px);
+  }
+  100% {
+    transform: translateX(120px);
+  }
+}
+
+@keyframes photoKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1%, -0.4%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .sakura-photo-bg,
+  .sakura-photo-sun,
+  .sakura-orb,
+  .sakura-sun,
+  .sakura-mist-layer,
+  .sakura-mist-layer-slow,
+  .sakura-cloud-1,
+  .sakura-cloud-2,
+  .sakura-branch-left,
+  .sakura-branch-right,
+  .sakura-petal,
+  .sakura-float,
+  .sakura-spin-slow {
+    animation: none !important;
+  }
 }

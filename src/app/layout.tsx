@@ -19,7 +19,40 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col relative text-[#2d1f24] selection:bg-rose-200 selection:text-rose-950">
+        {/* Japanese Spring Blossom animated background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          {/* Realistic Lake Kawaguchiko Mount Fuji & Sakura photograph */}
+          <div className="sakura-photo-bg" />
+          <div className="sakura-photo-veil" />
+          <div className="sakura-photo-sun" />
+
+          {/* 16 infinitely falling sakura petals */}
+          <span className="sakura-petal petal-1" />
+          <span className="sakura-petal petal-2" />
+          <span className="sakura-petal petal-3" />
+          <span className="sakura-petal petal-4" />
+          <span className="sakura-petal petal-5" />
+          <span className="sakura-petal petal-6" />
+          <span className="sakura-petal petal-7" />
+          <span className="sakura-petal petal-8" />
+          <span className="sakura-petal petal-9" />
+          <span className="sakura-petal petal-10" />
+          <span className="sakura-petal petal-11" />
+          <span className="sakura-petal petal-12" />
+          <span className="sakura-petal petal-13" />
+          <span className="sakura-petal petal-14" />
+          <span className="sakura-petal petal-15" />
+          <span className="sakura-petal petal-16" />
+        </div>
+
+        <div className="relative z-0 flex flex-1 flex-col min-h-screen">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
